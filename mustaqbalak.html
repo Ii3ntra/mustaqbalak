@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>مستقبلك | دليلك للتوجيه الدراسي والمهني</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("mostaqbalak_theme")||"warm"}catch(e){document.documentElement.dataset.theme="warm"}</script>
+<style>
+:root{
+  --bg:#fbf7f0;
+  --surface:#ffffff;
+  --ink:#1f312e;
+  --muted:#6a7b77;
+  --primary:#176b5b;
+  --primary-dark:#0f4d42;
+  --primary-soft:#e3f1ec;
+  --accent:#e07a5f;
+  --accent-soft:#f9e9e2;
+  --sand:#f3ead9;
+  --line:#e8e0d4;
+  --shadow:0 12px 32px rgba(31,49,46,.08);
+  --shadow-hover:0 18px 40px rgba(23,107,91,.16);
+  --radius:20px;
+  --font:"Segoe UI", Tahoma, "Noto Kufi Arabic", Arial, sans-serif;
+  --nav-bg:rgba(251,247,240,.92);
+  --grad-a:linear-gradient(145deg,var(--primary),#2e9b84);
+  --grad-b:linear-gradient(135deg,var(--primary-dark),#1d7d69);
+  --grad-c:linear-gradient(145deg,var(--accent),#f0a184);
+  --bar-grad:linear-gradient(90deg,var(--primary),#4ba88f);
+  --blob-a:#d8eee6;
+  --blob-b:#f7dfd4;
+  --glow-a:radial-gradient(circle at 85% 15%,#e7f3ee 0,transparent 38%);
+  --glow-b:radial-gradient(circle at 10% 90%,#f9e6dc 0,transparent 40%);
+  --ring:conic-gradient(from 210deg,var(--primary) 0 25%,#3f9c87 25% 45%,var(--accent) 45% 62%,#e9c98f 62% 78%,#9dc7bb 78% 100%);
+}
+html[data-theme="mono"]{
+  --bg:#000000;
+  --surface:#111111;
+  --ink:#f7f7f7;
+  --muted:#a6a6a6;
+  --primary:#2e9b84;
+  --primary-dark:#8fe0cc;
+  --primary-soft:#14352d;
+  --accent:#e07a5f;
+  --accent-soft:#3a211a;
+  --sand:#e9c98f;
+  --line:#2b2b2b;
+  --shadow:0 12px 32px rgba(0,0,0,.6);
+  --shadow-hover:0 18px 42px rgba(46,155,132,.18);
+  --nav-bg:rgba(0,0,0,.92);
+  --grad-a:linear-gradient(145deg,#2e9b84,#176b5b);
+  --grad-b:linear-gradient(135deg,#0f4d42,#123d35);
+  --grad-c:linear-gradient(145deg,#e07a5f,#f0a184);
+  --bar-grad:linear-gradient(90deg,#2e9b84,#4ba88f);
+  --blob-a:#123d35;
+  --blob-b:#3a211a;
+  --glow-a:radial-gradient(circle at 85% 15%,#0d2d26 0,transparent 38%);
+  --glow-b:radial-gradient(circle at 10% 90%,#2a1712 0,transparent 40%);
+  --ring:conic-gradient(from 210deg,#176b5b 0 25%,#3f9c87 25% 45%,#e07a5f 45% 62%,#e9c98f 62% 78%,#9dc7bb 78% 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  transition:background .45s ease,color .45s ease;
+}
+.topbar,main,.card,.feature,.article,.quiz-card,.tip-feature,.search-box,.chip,.btn,.mini,
+.nav-links button,.modal-box,.saved-banner,.score-badge,.field-icon,.jobs li,.tag{
+  transition:background .4s ease,color .4s ease,border-color .4s ease,transform .25s ease,box-shadow .25s ease,
+             opacity .22s ease,filter .22s ease;
+}
+.theme-sunrise{
+  position:fixed;inset:0;z-index:200;pointer-events:none;
+  background:linear-gradient(to top,var(--bg) 0%,var(--bg) 76%,rgba(224,122,95,.55) 100%);
+  clip-path:inset(100% 0 0 0);opacity:0;
+}
+.theme-sunrise.run{animation:sunrise 1s cubic-bezier(.45,.05,.55,.95) both}
+@keyframes sunrise{
+  0%{clip-path:inset(100% 0 0 0);opacity:1}
+  48%{clip-path:inset(0 0 0 0);opacity:1}
+  52%{clip-path:inset(0 0 0 0);opacity:1}
+  100%{clip-path:inset(0 0 100% 0);opacity:0}
+}
+html[data-theme="mono"] .tag.sand{color:#f0d8a8}
+html[data-theme="mono"] .tag.coral{color:#f0a184}
+html[data-theme="mono"] .saved-banner{border-color:#2e6b5b}
+html[data-theme="mono"] .feature:nth-child(4) .ico{background:#1d2b3a}
+button,input{font-family:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:var(--nav-bg);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{
+  max-width:1180px;margin:auto;padding:12px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.4rem;color:var(--primary-dark);--ring-state:paused;--ring-dur:1.6s}
+.brand.near,.brand:hover{--ring-state:running}
+.brand-mark{
+  width:40px;height:40px;border-radius:13px;
+  background:var(--grad-a);
+  display:grid;place-items:center;color:#fff;
+  box-shadow:0 6px 16px rgba(23,107,91,.25);
+  overflow:hidden;
+}
+.brand-mark svg{width:25px;height:25px;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.brand:hover .brand-mark svg{transform:rotate(90deg) scale(1.08)}
+.brand-mark .spin-ring{transform-origin:20px 20px;animation:slowspin 14s linear infinite}
+@keyframes slowspin{to{transform:rotate(360deg)}}
+.theme-btn{
+  position:relative;overflow:hidden;
+  width:40px;height:40px;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);color:var(--ink);font-size:1.1rem;display:grid;place-items:center;
+}
+.theme-btn:hover{background:var(--primary-soft);transform:translateY(-2px)}
+.theme-btn span{position:absolute;z-index:1;line-height:1;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s ease}
+html[data-theme="warm"] .theme-btn .sun{opacity:0;transform:translateY(14px) rotate(-90deg) scale(.5)}
+html[data-theme="warm"] .theme-btn .moon{opacity:1;transform:none}
+html[data-theme="mono"] .theme-btn .moon{opacity:0;transform:translateY(-14px) rotate(90deg) scale(.5)}
+html[data-theme="mono"] .theme-btn .sun{opacity:1;transform:none}
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav-links button{
+  border:0;background:transparent;color:var(--muted);
+  padding:8px 15px;border-radius:12px;font-size:.95rem;font-weight:600;
+  transition:.2s;
+}
+.nav-links button:hover{background:var(--primary-soft);color:var(--primary-dark)}
+.nav-links button.active{background:var(--primary);color:#fff;box-shadow:0 6px 16px rgba(23,107,91,.22)}
+.menu-btn{
+  display:none;border:1px solid var(--line);background:var(--surface);
+  border-radius:12px;padding:8px 12px;font-size:1.2rem;color:var(--primary-dark);
+}
+.page{display:none;animation:fade .35s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.container{max-width:1180px;margin:auto;padding:56px 22px 80px}
+.section-head{max-width:680px;margin-bottom:34px}
+.eyebrow{
+  display:inline-block;color:var(--accent);font-weight:700;font-size:.85rem;
+  background:var(--accent-soft);padding:4px 14px;border-radius:99px;margin-bottom:12px;
+}
+h1,h2,h3{line-height:1.35;color:var(--ink)}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3.5vw,2.4rem)}
+h3{font-size:1.18rem}
+.lead{color:var(--muted);font-size:1.08rem;margin-top:14px}
+.btn{
+  border:0;border-radius:14px;padding:13px 24px;font-weight:700;font-size:1rem;
+  background:var(--primary);color:#fff;transition:.2s;
+  box-shadow:0 8px 20px rgba(23,107,91,.2);
+}
+.btn:hover{background:var(--primary-dark);transform:translateY(-2px)}
+.btn.ghost{background:var(--surface);color:var(--primary-dark);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{background:var(--primary-soft)}
+.btn.small{padding:9px 16px;font-size:.9rem}
+.btn.coral{background:var(--accent);box-shadow:0 8px 20px rgba(224,122,95,.25)}
+.btn.coral:hover{background:#c9664c}
+.tag{
+  display:inline-block;font-size:.78rem;font-weight:700;padding:3px 11px;
+  border-radius:99px;background:var(--primary-soft);color:var(--primary-dark);
+}
+.tag.sand{background:var(--sand);color:#8a6a3c}
+.tag.coral{background:var(--accent-soft);color:#a5503a}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.chip{
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  padding:7px 16px;border-radius:99px;font-size:.9rem;font-weight:600;transition:.2s;
+}
+.chip:hover,.chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.empty{padding:40px;text-align:center;color:var(--muted);background:var(--surface);border-radius:var(--radius)}
+.scroll-progress{
+  position:fixed;top:0;right:0;height:3px;width:0;z-index:90;
+  background:var(--primary);border-radius:0 0 4px 4px;transition:width .12s linear;
+}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.to-top{
+  position:fixed;left:22px;bottom:22px;width:46px;height:46px;border-radius:14px;
+  border:1px solid var(--line);background:var(--surface);color:var(--primary);
+  display:grid;place-items:center;font-size:1.25rem;box-shadow:var(--shadow);z-index:60;
+  opacity:0;visibility:hidden;transform:translateY(12px);transition:.3s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.tools-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tools-row .search-box{flex:1;min-width:240px}
+.tip-feature h3,.tip-feature p{transition:opacity .22s ease,transform .22s ease}
+.tip-feature.swapping h3,.tip-feature.swapping p{opacity:0;transform:translateY(-7px)}
+@keyframes pop{0%{transform:scale(.86);opacity:0}70%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+.compass::before,.brand-mark .spin-ring{
+  animation-duration:var(--ring-dur)!important;
+  animation-play-state:var(--ring-state)!important;
+  animation-iteration-count:infinite!important;
+}
+.hero{
+  position:relative;overflow:hidden;
+  background:var(--glow-a),var(--glow-b),var(--bg);
+}
+.hero:after{
+  content:"";position:absolute;bottom:-1px;left:0;right:0;height:46px;
+  background:var(--bg);border-radius:46px 46px 0 0;
+}
+.hero-grid{
+  max-width:1180px;margin:auto;padding:66px 22px 96px;
+  display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;
+}
+.hero p.lead{max-width:560px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-stats{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+.stat b{display:block;font-size:1.6rem;color:var(--primary-dark)}
+.stat span{font-size:.85rem;color:var(--muted)}
+.visual{position:relative;height:360px;display:grid;place-items:center}
+.blob{
+  position:absolute;border-radius:50%;filter:blur(4px);opacity:.55;
+  animation:drift 12s ease-in-out infinite;
+}
+.blob.one{width:250px;height:250px;background:var(--blob-a);top:14px;right:34px}
+.blob.two{width:170px;height:170px;background:var(--blob-b);bottom:22px;left:34px;animation-delay:-6s}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-14px,10px) scale(1.06)}}
+.compass{
+  position:relative;width:230px;height:230px;border-radius:50%;
+  background:transparent;
+  box-shadow:0 22px 50px rgba(31,49,46,.18);
+  display:grid;place-items:center;animation:float 6s ease-in-out infinite;
+  --ring-state:paused;--ring-dur:3.5s;
+}
+.compass.near{--ring-state:running}
+.compass::before{
+  content:"";position:absolute;inset:0;border-radius:50%;background:var(--ring);z-index:0;
+  animation:ringSpin 3.5s linear infinite;
+}
+.compass::after{content:"";position:absolute;inset:26px;border-radius:50%;background:var(--bg);z-index:1}
+.compass-inner{position:relative;z-index:2;text-align:center;line-height:1.4}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+.compass-inner b{display:block;font-size:1.5rem;color:var(--primary-dark)}
+.compass-inner span{font-size:.8rem;color:var(--muted)}
+.float-card{
+  position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:12px 16px;box-shadow:var(--shadow);font-size:.85rem;font-weight:700;
+  display:flex;align-items:center;gap:9px;color:var(--ink);text-align:right;
+  opacity:0;transform:translateY(22px) rotate(var(--rot));
+  transition:opacity .5s ease,box-shadow .3s ease,border-color .3s ease,background .3s ease;
+}
+.float-card.c1{top:26px;left:6px;--rot:-6deg}
+.float-card.c2{bottom:34px;right:0;--rot:5deg}
+.float-card.in{
+  opacity:1;
+  animation:cardPop .65s cubic-bezier(.2,.8,.2,1) both,
+            cardFloat 5.5s ease-in-out .65s infinite;
+}
+.float-card.in.c2{animation-delay:.15s,.8s}
+@keyframes cardPop{
+  from{opacity:0;transform:translateY(26px) rotate(var(--rot)) scale(.86)}
+  to{opacity:1;transform:translateY(0) rotate(var(--rot)) scale(1)}
+}
+@keyframes cardFloat{
+  0%,100%{transform:translateY(0) rotate(var(--rot))}
+  50%{transform:translateY(-12px) rotate(calc(var(--rot) + 2deg))}
+}
+.float-card:hover{
+  animation:none;z-index:6;transform:translateY(-6px) rotate(0deg) scale(1.09);
+  border-color:var(--primary);box-shadow:var(--shadow-hover);background:var(--primary-soft);
+}
+.float-card i{
+  width:10px;height:10px;border-radius:50%;background:var(--accent);
+  display:inline-block;flex-shrink:0;
+}
+.float-card.in i{animation:dotPulse 1.6s ease-in-out infinite}
+.float-card.c2.in i{animation-delay:-.8s}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 0 0 rgba(224,122,95,.45)}50%{box-shadow:0 0 0 8px rgba(224,122,95,0)}}
+.float-card .fc-body{display:flex;flex-direction:column;align-items:flex-start;line-height:1.45}
+.float-card .hint{
+  font-size:.7rem;font-weight:700;color:var(--primary);
+  max-height:0;opacity:0;overflow:hidden;transition:max-height .35s ease,opacity .35s ease,margin .35s ease;
+}
+.float-card:hover .hint{max-height:22px;opacity:1;margin-top:5px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:10px}
+.feature{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;transition:.25s;
+}
+.feature:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:transparent}
+.feature .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.3rem;margin-bottom:14px}
+.feature:nth-child(1) .ico{background:var(--primary-soft)}
+.feature:nth-child(2) .ico{background:var(--accent-soft)}
+.feature:nth-child(3) .ico{background:var(--sand)}
+.feature:nth-child(4) .ico{background:#e6eef8}
+.feature p{color:var(--muted);font-size:.92rem;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:20px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;display:flex;flex-direction:column;gap:12px;transition:.25s;position:relative;overflow:hidden;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:transparent}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card h3{margin:0}
+.card .meta{font-size:.85rem;color:var(--muted)}
+.card p.desc{font-size:.93rem;color:var(--muted);flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.mini{
+  font-size:.78rem;background:var(--bg);border:1px solid var(--line);
+  padding:3px 10px;border-radius:99px;color:var(--ink);
+}
+.mini.click{cursor:pointer;transition:.2s}
+.mini.click:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px}
+.salary{font-weight:800;color:var(--primary-dark);font-size:.95rem}
+.jobs{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.jobs li{font-size:.82rem;background:var(--primary-soft);color:var(--primary-dark);padding:3px 10px;border-radius:8px}
+.field-icon{
+  width:44px;height:44px;border-radius:13px;background:var(--sand);
+  display:grid;place-items:center;font-size:1.25rem;flex-shrink:0;
+}
+
+/* ---------- أدوات البحث ---------- */
+.search-box{
+  display:flex;align-items:center;gap:10px;background:var(--surface);
+  border:1px solid var(--line);border-radius:14px;padding:10px 16px;max-width:460px;
+}
+.search-box input{border:0;outline:0;background:transparent;flex:1;font-size:1rem;color:var(--ink)}
+.search-box span{color:var(--muted)}
+
+/* ---------- الاختبار ---------- */
+.quiz-wrap{max-width:760px;margin:auto}
+.quiz-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:24px;
+  padding:34px;box-shadow:var(--shadow);
+}
+.progress-top{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-bottom:10px}
+.bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin-bottom:28px}
+.bar > i{display:block;height:100%;background:var(--bar-grad);border-radius:99px;transition:width .4s ease}
+.q-text{font-size:1.3rem;font-weight:800;margin-bottom:22px;min-height:76px}
+.options{display:grid;gap:10px}
+.opt{
+  display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--bg);
+  border-radius:14px;padding:14px 18px;text-align:right;font-size:1rem;font-weight:600;color:var(--ink);transition:.18s;
+}
+.opt:hover{border-color:var(--primary);background:var(--primary-soft);transform:translateX(-4px)}
+.opt .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex-shrink:0;transition:.18s}
+.opt:hover .dot{border-color:var(--primary);background:var(--primary)}
+.quiz-intro{text-align:center;padding:20px 0}
+.quiz-intro .big{font-size:3rem;margin-bottom:10px}
+.result-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.score-badge{
+  width:74px;height:74px;border-radius:22px;background:var(--grad-c);
+  color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.2rem;box-shadow:0 10px 24px rgba(224,122,95,.28);
+}
+.profile-bars{display:grid;gap:14px;margin-bottom:30px}
+.pbar-row{display:grid;grid-template-columns:96px 1fr 46px;gap:12px;align-items:center;font-size:.9rem;font-weight:700}
+.pbar{height:12px;background:var(--bg);border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:99px;transition:width .8s ease}
+.rec{
+  border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:12px;
+  background:linear-gradient(135deg,var(--surface),var(--bg));
+}
+.rec .rank{
+  display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;
+  background:var(--primary);color:#fff;font-weight:800;font-size:.9rem;flex-shrink:0;
+}
+.rec h3{display:inline-block;margin-right:8px}
+.rec p{color:var(--muted);font-size:.92rem;margin-top:8px}
+.saved-banner{
+  background:var(--primary-soft);border:1px solid #c7e3d9;border-radius:16px;
+  padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;
+}
+.tip-feature{
+  background:var(--grad-b);color:#fff;
+  border-radius:24px;padding:30px;margin-bottom:28px;position:relative;overflow:hidden;
+}
+.tip-feature:after{
+  content:"❝";position:absolute;left:24px;top:-26px;font-size:9rem;opacity:.12;line-height:1;
+}
+.tip-feature .lbl{font-size:.8rem;opacity:.8;font-weight:700}
+.tip-feature h3{color:#fff;font-size:1.4rem;margin:8px 0}
+.tip-feature p{opacity:.9;font-size:.96rem;max-width:720px}
+.tip-feature .controls{display:flex;gap:8px;margin-top:18px}
+.tip-feature .controls button{
+  border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;
+  border-radius:10px;padding:6px 14px;font-size:.85rem;
+}
+.tip-feature .controls button:hover{background:rgba(255,255,255,.25)}
+.article{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;transition:.2s}
+.article:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.article h3{margin:10px 0 6px}
+.article p{color:var(--muted);font-size:.92rem}
+.modal{
+  position:fixed;inset:0;z-index:100;background:rgba(20,35,32,.55);
+  display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);
+}
+.modal.open{display:flex}
+.modal-box{
+  background:var(--surface);border-radius:24px;padding:30px;max-width:600px;width:100%;
+  max-height:88vh;overflow:auto;box-shadow:0 30px 70px rgba(0,0,0,.25);position:relative;
+}
+.close{
+  position:absolute;left:18px;top:18px;border:0;background:var(--bg);width:36px;height:36px;
+  border-radius:10px;font-size:1.2rem;color:var(--muted);
+}
+.detail-list{display:grid;gap:16px;margin-top:18px}
+.detail-list h4{font-size:.95rem;color:var(--muted);margin-bottom:8px}
+footer{border-top:1px solid var(--line);background:var(--surface);padding:30px 22px;text-align:center;color:var(--muted);font-size:.9rem}
+footer b{color:var(--primary-dark)}
+@media (max-width:820px){
+  .hero-grid{grid-template-columns:1fr;padding-top:44px;gap:10px}
+  .visual{height:300px;transform:scale(.85)}
+  .menu-btn{display:block}
+  .nav-links{
+    display:none;position:absolute;top:100%;right:0;left:0;background:var(--surface);
+    flex-direction:column;align-items:stretch;padding:12px 20px;border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+  }
+  .nav-links.show{display:flex}
+  .nav-links button{text-align:right}
+  .container{padding:40px 18px 64px}
+}
+@media (max-width:520px){
+  .hero-stats{gap:16px}
+  .quiz-card{padding:22px}
+  .pbar-row{grid-template-columns:80px 1fr 40px;font-size:.82rem}
+  .card{padding:20px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="theme-sunrise" id="themeSunrise" aria-hidden="true"></div>
+  <div class="nav-wrap">
+    <div class="nav-right">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle class="spin-ring" cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 5" opacity=".65"/>
+            <path d="M20 6.5 23.8 16.2 33.5 20 23.8 23.8 20 33.5 16.2 23.8 6.5 20 16.2 16.2Z" fill="currentColor"/>
+            <circle cx="20" cy="20" r="3.4" fill="var(--primary)"/>
+          </svg>
+        </div>
+        <span>مستقبلك</span>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-btn" id="themeBtn" title="تبديل المظهر (فاتح / أسود وأبيض)" aria-label="تبديل المظهر">
+          <span class="moon">☾</span><span class="sun">☀</span>
+        </button>
+        <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة">☰</button>
+      </div>
+    </div>
+    <nav class="nav-links" id="navLinks">
+      <button class="active" data-target="home">الرئيسية</button>
+      <button data-target="colleges">الكليات والتخصصات</button>
+      <button data-target="work">مجالات العمل</button>
+      <button data-target="test">اختبار الميول</button>
+      <button data-target="tips">نصائح وإرشاد</button>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">دليلك أولاً… قبل أن تختار</span>
+        <h1>مستقبلك يبدأ بخطوة واعية</h1>
+        <p class="lead">أداة بسيطة تساعدك على فهم ميولك، والتعرّف على التخصصات ومجالات العمل، ثم اتخاذ قرار دراسي تقتنع به أنت لا غيرك.</p>
+        <div class="hero-actions">
+          <button class="btn" data-go="test">ابدأ اختبار الميول</button>
+          <button class="btn ghost" data-go="colleges">تصفّح التخصصات</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b class="counter" data-count="16">0</b><span>تخصص معرّف</span></div>
+          <div class="stat"><b class="counter" data-count="8">0</b><span>مجال عمل</span></div>
+          <div class="stat"><b class="counter" data-count="24">0</b><span>سؤالاً للكشف عن ميولك</span></div>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="blob one" aria-hidden="true"></div><div class="blob two" aria-hidden="true"></div>
+        <div class="compass" aria-hidden="true"><div class="compass-inner"><b>مستقبلك</b><span>بوصلتك للقرار</span></div></div>
+        <!-- بطاقتان تفاعليتان: تظهران عند الاقتراب، وتتحركان عند تمرير المؤشر، وتوصّلان للأقسام -->
+        <button class="float-card c1" data-go="test" aria-label="اكتشف ميولك — ابدأ الاختبار">
+          <i></i><span class="fc-body">ميولك واضحة<span class="hint">ابدأ الاختبار ←</span></span>
+        </button>
+        <button class="float-card c2" data-go="colleges" aria-label="خياراتك أقرب — تصفّح التخصصات">
+          <i></i><span class="fc-body">خياراتك أقرب<span class="hint">تصفّح التخصصات ←</span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="section-head"><h2>كيف يساعدك الموقع؟</h2><p class="lead">أربع محطات قصيرة تأخذك من الحيرة إلى قرار أوضح.</p></div>
+    <div class="features">
+      <div class="feature"><div class="ico">🎓</div><h3>اعرف التخصصات</h3><p>وصف مبسّط، مواد أساسية، مدة الدراسة، والمهارات التي تحتاجها لكل تخصص.</p></div>
+      <div class="feature"><div class="ico">💼</div><h3>تخيّل يومك القادم</h3><p>مجالات العمل، الوظائف، والمهارات المطلوبة، مع ربط كل مجال بالتخصص المناسب.</p></div>
+      <div class="feature"><div class="ico">🧭</div><h3>اكتشف ميولك</h3><p>اختبار تفاعلي قصير ينتج ملفاً شخصياً وأبرز ثلاثة تخصصات تناسبك.</p></div>
+      <div class="feature"><div class="ico">💡</div><h3>اتخذ القرار بهدوء</h3><p>نصائح عملية ونصيحة تتجدد يومياً تساعدك على الموازنة بين الاهتمام والفرصة.</p></div>
+    </div>
+  </div>
+</section>
+<section class="page" id="colleges">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">الخطوة الأولى</span>
+      <h2>الكليات والتخصصات</h2>
+      <p class="lead">ابحث بالاسم، أو صفِّ حسب المجال، ثم اضغط على التخصص لعرض تفاصيله الكاملة. وإن تردّدت، اترك القرار للمصادفة.</p>
+    </div>
+    <div class="tools-row">
+      <div class="search-box">
+        <span>🔍</span><input id="specSearch" type="search" placeholder="ابحث عن تخصص أو كلية…  ·  / للبحث السريع" aria-label="البحث في التخصصات" />
+      </div>
+      <button class="btn ghost small" id="surpriseBtn">🎲 فاجئني</button>
+    </div>
+    <div class="chip-row" id="specChips"></div>
+    <div class="grid" id="specGrid"></div>
+  </div>
+</section>
+
+<!-- ============ 3) مجالات العمل ============ -->
+<section class="page" id="work">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">الخطوة الثانية</span>
+      <h2>مجالات العمل</h2>
+      <p class="lead">تعرّف على طبيعة العمل في كل مجال، والوظائف والمهارات، والتخصصات التي توصّل إليه. الأرقام تقديرية وتختلف حسب البلد والخبرة.</p>
+    </div>
+    <div class="grid" id="workGrid"></div>
+  </div>
+</section>
+
+<!-- ============ 4) اختبار الميول ============ -->
+<section class="page" id="test">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">الخطوة الثالثة</span>
+      <h2>اختبار الميول المهنية</h2>
+      <p class="lead">24 سؤالاً سريعاً. اختر ما يناسبك بصدق؛ لا توجد إجابة «صحيحة»، المهم أن تكون الإجابة أنت.</p>
+    </div>
+    <div class="quiz-wrap">
+      <div id="savedBanner"></div>
+      <div class="quiz-card" id="quizCard"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5) النصائح ============ -->
+<section class="page" id="tips">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">الخطوة الرابعة</span>
+      <h2>نصائح لاختيار التخصص</h2>
+      <p class="lead">قراءات قصيرة منظّمة حسب الموضوع، ونصيحة جديدة تظهر كل يوم.</p>
+    </div>
+    <div class="tip-feature">
+      <div class="lbl">✦ نصيحة اليوم</div>
+      <h3 id="dailyTitle"></h3>
+      <p id="dailyBody"></p>
+      <div class="controls">
+        <button id="prevTip">‹ السابقة</button>
+        <button id="nextTip">التالية ›</button>
+      </div>
+    </div>
+    <div class="chip-row" id="tipChips"></div>
+    <div class="grid" id="tipsGrid"></div>
+  </div>
+</section>
+</main>
+
+<button class="to-top" id="toTop" aria-label="العودة إلى الأعلى" title="العودة إلى الأعلى">↑</button>
+<footer>© <span id="year"></span> <b>مستقبلك</b> — صُمّم ليساعدك على اختيار ما يناسبك، لا ليختار عنك.</footer>
+
+<!-- نافذة تفاصيل التخصص -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="تفاصيل التخصص">
+  <div class="modal-box">
+    <button class="close" id="closeModal" aria-label="إغلاق">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   1) قائمة الكليات والتخصصات — عدّل هذه المصفوفة لإضافة تخصص
+   الحقول: name, college, field, duration, desc, subjects, skills, cats
+   cats = أوزان الميول (علمي/تقني/إنساني/فني/إداري) من 0 إلى 5
+   ========================================================= */
+const COLLEGES = [
+  {id:"medicine",name:"الطب",college:"كلية الطب",field:"علمي",duration:"٦ سنوات + سنة تدريب",
+   desc:"دراسة جسم الإنسان وأمراضه وطرق علاجه، مع تركيز على الرعاية والممارسة السريرية.",
+   subjects:["تشريح","وظائف الأعضاء","أدوية","أمراض باطنية","جراحة"],
+   skills:["الدقة","الصبر","المسؤولية","العمل تحت الضغط"],
+   cats:{scientific:5,technical:2,humanistic:3,artistic:0,administrative:1}},
+  {id:"pharmacy",name:"الصيدلة",college:"كلية الصيدلة",field:"علمي",duration:"٥ سنوات",
+   desc:"تخصص يدمج الكيمياء والأحياء لإعداد الأدوية وفهم تأثيرها واستخدامها الآمن.",
+   subjects:["كيمياء عضوية","كيمياء حيوية","عقاقير","صيدلة سريرية"],
+   skills:["الدقة","الالتزام","البحث","الأمانة"],
+   cats:{scientific:5,technical:3,humanistic:1,artistic:0,administrative:2}},
+  {id:"cs",name:"هندسة الحاسوب والبرمجة",college:"كلية الحاسوب وتقنية المعلومات",field:"تقني",duration:"٤ سنوات",
+   desc:"تصميم البرمجيات والأنظمة وفهم كيف يعمل الحاسوب من الداخل وحتى التطبيقات الذكية.",
+   subjects:["برمجة","هياكل البيانات","قواعد البيانات","نظم التشغيل","شبكات"],
+   skills:["التفكير المنطقي","حل المشكلات","التجريب","التعلم الذاتي"],
+   cats:{scientific:3,technical:5,humanistic:1,artistic:2,administrative:1}},
+  {id:"data",name:"علم البيانات والذكاء الاصطناعي",college:"كلية الحاسوب وتقنية المعلومات",field:"تقني",duration:"٤ سنوات",
+   desc:"استخراج المعنى من البيانات وبناء نماذج تساعد المؤسسات على اتخاذ قرارات أفضل.",
+   subjects:["إحصاء","برمجة","تعلم الآلة","تحليل البيانات","قواعد البيانات"],
+   skills:["التحليل","الفضول","الدقة","الرياضيات"],
+   cats:{scientific:4,technical:5,humanistic:1,artistic:1,administrative:2}},
+  {id:"ee",name:"هندسة الكهرباء",college:"كلية الهندسة",field:"تقني",duration:"٤ سنوات",
+   desc:"دراسة الكهرباء والدوائر والطاقة وتصميم الأنظمة التي تشغّل المدن والصناعات.",
+   subjects:["دوائر كهربائية","إلكترونيات","آلات كهربائية","طاقة"],
+   skills:["التفكير المنطقي","الدقة","العمل الجماعي","الرياضيات"],
+   cats:{scientific:4,technical:5,humanistic:0,artistic:1,administrative:1}},
+  {id:"mech",name:"الهندسة الميكانيكية",college:"كلية الهندسة",field:"تقني",duration:"٤ سنوات",
+   desc:"تصميم الآلات والأنظمة الميكانيكية وفهم حركة الأجسام والقوى والمواد.",
+   subjects:["ميكانيكا","مواد","تصميم ميكانيكي","حرارة"],
+   skills:["التحليل","الملاحظة","الصبر","العمل الجماعي"],
+   cats:{scientific:4,technical:5,humanistic:0,artistic:2,administrative:1}},
+  {id:"law",name:"القانون",college:"كلية القانون",field:"إنساني",duration:"٤ سنوات",
+   desc:"فهم الأنظمة والقواعد التي تنظّم المجتمع، ومهارة قراءة النصوص وبناء الحجة.",
+   subjects:["القانون المدني","القانون الجنائي","القانون الدستوري","المرافعات"],
+   skills:["القراءة النقدية","الإقناع","الصبر","العدل"],
+   cats:{scientific:1,technical:1,humanistic:5,artistic:1,administrative:3}},
+  {id:"psych",name:"علم النفس",college:"كلية الآداب / التربية",field:"إنساني",duration:"٤ سنوات",
+   desc:"دراسة السلوك الإنساني والفكر والمشاعر، وكيف يمكن فهم الآخرين ومساعدتهم.",
+   subjects:["النمو الإنساني","الشخصية","الإرشاد","الإحصاء النفسي"],
+   skills:["التعاطف","الاستماع","الملاحظة","الصدق"],
+   cats:{scientific:3,technical:1,humanistic:5,artistic:2,administrative:1}},
+  {id:"arabic",name:"الأدب العربي واللغة العربية",college:"كلية الآداب",field:"إنساني",duration:"٤ سنوات",
+   desc:"الغوص في اللغة العربية وآدابها وتاريخها، وتنمية مهارات الكتابة والتحليل الأدبي.",
+   subjects:["النحو","البلاغة","الأدب القديم","الأدب الحديث"],
+   skills:["الكتابة","القراءة","الذوق الأدبي","التعبير"],
+   cats:{scientific:0,technical:0,humanistic:5,artistic:4,administrative:1}},
+  {id:"education",name:"التربية والتعليم",college:"كلية التربية",field:"إنساني",duration:"٤ سنوات",
+   desc:"إعداد المعلّم وتعلّم أساليب التدريس وبناء علاقة إيجابية مع الطلاب.",
+   subjects:["مناهج التربية","علم النفس التربوي","طرق التدريس","التقويم"],
+   skills:["الصبر","التواصل","التنظيم","العطاء"],
+   cats:{scientific:1,technical:1,humanistic:5,artistic:2,administrative:2}},
+  {id:"media",name:"الإعلام والاتصال",college:"كلية الإعلام",field:"إنساني",duration:"٤ سنوات",
+   desc:"صناعة المحتوى والمرئيات والمكتوب، وفهم كيف تصل الرسالة إلى الناس.",
+   subjects:["الكتابة الإعلامية","التصوير","الإذاعة والتلفزيون","العلاقات العامة"],
+   skills:["الإبداع","التواصل","الحساسية للقارئ","السرعة"],
+   cats:{scientific:0,technical:2,humanistic:4,artistic:5,administrative:2}},
+  {id:"graphic",name:"التصميم الجرافيكي",college:"كلية الفنون والتصميم",field:"فني",duration:"٤ سنوات",
+   desc:"تحويل الأفكار إلى صور وهوية بصرية واضحة تستخدم في الإعلان والمواقع والمنتجات.",
+   subjects:["الرسم","التصميم البصري","الخطوط","تصميم الواجهات"],
+   skills:["الإبداع","الذوق البصري","الدقة","الفضول"],
+   cats:{scientific:0,technical:3,humanistic:2,artistic:5,administrative:1}},
+  {id:"arch",name:"العمارة والتصميم المعماري",college:"كلية العمارة",field:"فني",duration:"٥ سنوات",
+   desc:"تصميم المباني والفراغات التي يستخدمها الناس، مع مراعاة الجمال والوظيفة والبيئة.",
+   subjects:["التصميم المعماري","الرسم المعماري","الإنشاء","تاريخ العمارة"],
+   skills:["الخيال","الدقة","الملاحظة","العمل الجماعي"],
+   cats:{scientific:3,technical:4,humanistic:2,artistic:5,administrative:1}},
+  {id:"business",name:"إدارة الأعمال",college:"كلية إدارة الأعمال",field:"إداري",duration:"٤ سنوات",
+   desc:"فهم كيف تعمل المؤسسات وكيف تُدار الفرق والمشاريع والموارد.",
+   subjects:["الإدارة","التسويق","الاقتصاد","إدارة المشاريع"],
+   skills:["التنظيم","التواصل","اتخاذ القرار","العمل الجماعي"],
+   cats:{scientific:1,technical:1,humanistic:3,artistic:1,administrative:5}},
+  {id:"accounting",name:"المحاسبة",college:"كلية إدارة الأعمال",field:"إداري",duration:"٤ سنوات",
+   desc:"قياس وتسجيل وتحليل الأموال، ومساعدة المؤسسات على فهم وضعها المالي بدقة.",
+   subjects:["المحاسبة المالية","المراجعة","الضرائب","الإحصاء"],
+   skills:["الدقة","الالتزام","التنظيم","الأمانة"],
+   cats:{scientific:3,technical:3,humanistic:1,artistic:0,administrative:5}},
+  {id:"tourism",name:"السياحة والضيافة",college:"كلية السياحة والضيافة",field:"إداري",duration:"٤ سنوات",
+   desc:"إدارة الرحلات والفنادق والفعاليات، وتقديم تجربة جيدة للزوار والضيوف.",
+   subjects:["إدارة الفنادق","السياحة","الإسعافات","اللغات"],
+   skills:["حسن الخلق","التواصل","المرونة","التنظيم"],
+   cats:{scientific:0,technical:1,humanistic:4,artistic:2,administrative:5}}
+];
+
+/* =========================================================
+   2) مجالات العمل — عدّل هذه المصفوفة لإضافة مجال
+   specs = معرّفات التخصصات من القائمة أعلاه (تظهر كروابط قابلة للنقر)
+   ========================================================= */
+const WORK_FIELDS = [
+  {id:"wtech",name:"التكنولوجيا والبرمجة",icon:"💻",color:"var(--primary-soft)",
+   jobs:["مطوّر برمجيات","محلّل بيانات","مهندس أمن معلومات","مصمّم واجهات"],
+   skills:["البرمجة","حل المشكلات","التعلم المستمر","العمل الجماعي"],
+   salary:"تقديري: ٨٬٠٠٠ – ٢٥٬٠٠٠ شهرياً",
+   specs:["cs","data","graphic"],
+   note:"SPEC_LINK"},
+  {id:"whealth",name:"الرعاية الصحية",icon:"🩺",color:"var(--accent-soft)",
+   jobs:["طبيب","صيدلي","ممرّض","أخصائي تحاليل"],
+   skills:["الدقة","المسؤولية","التعاطف","العمل تحت الضغط"],
+   salary:"تقديري: ٦٬٠٠٠ – ٢٢٬٠٠٠ شهرياً",
+   specs:["medicine","pharmacy","psych"],
+   note:"SPEC_LINK"},
+  {id:"weng",name:"الهندسة والصناعة",icon:"⚙️",color:"var(--sand)",
+   jobs:["مهندس كهرباء","مهندس ميكانيكا","مهندس مشاريع","فني صيانة"],
+   skills:["التحليل","الرياضيات","الدقة","السلامة"],
+   salary:"تقديري: ٧٬٠٠٠ – ٢٠٬٠٠٠ شهرياً",
+   specs:["ee","mech","cs"],
+   note:"SPEC_LINK"},
+  {id:"wedu",name:"التعليم والتدريب",icon:"📚",color:"#e6eef8",
+   jobs:["معلّم","مدرّب","مرشد تربوي","باحث تربوي"],
+   skills:["الصبر","التواصل","التنظيم","العطاء"],
+   salary:"تقديري: ٤٬٠٠٠ – ١٢٬٠٠٠ شهرياً",
+   specs:["education","psych","arabic"],
+   note:"SPEC_LINK"},
+  {id:"wbiz",name:"الأعمال والإدارة",icon:"📊",color:"var(--primary-soft)",
+   jobs:["مدير مشروع","محلّل مالي","مسوّق","محاسب"],
+   skills:["التنظيم","اتخاذ القرار","التواصل","الأرقام"],
+   salary:"تقديري: ٥٬٠٠٠ – ١٨٬٠٠٠ شهرياً",
+   specs:["business","accounting","data"],
+   note:"SPEC_LINK"},
+  {id:"wmedia",name:"الإعلام والتصميم",icon:"🎨",color:"var(--accent-soft)",
+   jobs:["مصمّم جرافيكي","كاتب محتوى","مصوّر","مخرج إعلامي"],
+   skills:["الإبداع","الحس البصري","الكتابة","السرعة"],
+   salary:"تقديري: ٤٬٠٠٠ – ١٥٬٠٠٠ شهرياً",
+   specs:["graphic","media","arch"],
+   note:"SPEC_LINK"},
+  {id:"wlaw",name:"القانون والخدمات الاجتماعية",icon:"⚖️",color:"var(--sand)",
+   jobs:["محامٍ","قانوني","أخصائي اجتماعي","موظف حكومي"],
+   skills:["القراءة النقدية","الإقناع","العدل","الصبر"],
+   salary:"تقديري: ٥٬٠٠٠ – ١٦٬٠٠٠ شهرياً",
+   specs:["law","psych","education"],
+   note:"SPEC_LINK"},
+  {id:"wtour",name:"الضيافة والسياحة",icon:"🧳",color:"#e6eef8",
+   jobs:["مدير فندق","مرشد سياحي","منظّم فعاليات","موظف استقبال"],
+   skills:["حسن الخلق","اللغات","المرونة","التنظيم"],
+   salary:"تقديري: ٣٬٥٠٠ – ١٢٬٠٠٠ شهرياً",
+   specs:["tourism","business","media"],
+   note:"SPEC_LINK"}
+];
+
+/* =========================================================
+   3) أسئلة الاختبار — عدّل هذه المصفوفة لتغيير الأسئلة
+   كل سؤال: {q:"...", c:"التصنيف"}
+   التصنيفات: scientific, technical, humanistic, artistic, administrative
+   ========================================================= */
+const CATS = {
+  scientific:{label:"علمي",color:"#3b8ea0"},
+  technical:{label:"تقني",color:"#176b5b"},
+  humanistic:{label:"إنساني",color:"#c9664c"},
+  artistic:{label:"فني",color:"#d99b3c"},
+  administrative:{label:"إداري",color:"#7b6bb0"}
+};
+const QUESTIONS = [
+  {q:"أحب أن أفهم لماذا تحدث الأشياء من حولي وأبحث عن التفسير.",c:"scientific"},
+  {q:"أستمتع بإجراء التجارب وملاحظة النتائج بنفسي.",c:"scientific"},
+  {q:"أسئلة مثل: كيف يعمل هذا؟ وكيف يتكوّن؟ تثير اهتمامي.",c:"scientific"},
+  {q:"أجد متعة في دراسة الطبيعة والجسم الإنسان والعلوم.",c:"scientific"},
+  {q:"أقدّر الدقة والأرقام وأحب أن أصل إلى إجابة مؤكدة.",c:"scientific"},
+  {q:"أحب تفكيك الأشياء وإصلاحها أو بناء شيء جديد.",c:"technical"},
+  {q:"أشعر بالسعادة عندما أجد حلاً لمشكلة تقنية معقّدة.",c:"technical"},
+  {q:"أستمتع بالبرمجة أو التعامل مع الأجهزة والأنظمة.",c:"technical"},
+  {q:"أفضل أن أتعلّم بالممارسة والتجربة أكثر من القراءة وحدها.",c:"technical"},
+  {q:"أحبّ أن أصنع أدوات أو تطبيقات يستخدمها الآخرون.",c:"technical"},
+  {q:"أحب الحديث مع الناس وفهم مشاعرهم ووجهات نظرهم.",c:"humanistic"},
+  {q:"أجد راحة في مساعدة الآخرين والإصغاء إليهم.",c:"humanistic"},
+  {q:"أستمتع بقراءة الكتب والمقالات التي تتحدث عن الإنسان والمجتمع.",c:"humanistic"},
+  {q:"أحب التعبير عن أفكاري بالكتابة أو الخطابة.",c:"humanistic"},
+  {q:"يهتمّني ما يحدث في المجتمع وكيف يمكن تحسينه.",c:"humanistic"},
+  {q:"أحب الرسم والتصميم وابتكار صور أو أشياء جميلة.",c:"artistic"},
+  {q:"ألاحظ تفاصيل الألوان والأشكال والجمال من حولي بسهولة.",c:"artistic"},
+  {q:"أفضل العمل الذي يترك مساحة للإبداع والخيال.",c:"artistic"},
+  {q:"أستمتع بصناعة محتوى أو عرض أفكاري بصرياً.",c:"artistic"},
+  {q:"أهتم بالمظهر واللمسة الجميلة في أي عمل أقدّمه.",c:"artistic"},
+  {q:"أحب تنظيم الوقت والمهارات والخطط والجداول.",c:"administrative"},
+  {q:"أشعر بالإنجاز عندما أنجح في إنهاء مشروع وتنظيمه.",c:"administrative"},
+  {q:"أحب قيادة الفريق وتوزيع المهام وإحراز النتائج.",c:"administrative"},
+  {q:"أهتمّ بالمال والأسواق وكيف تعمل المؤسسات.",c:"administrative"}
+];
+const OPTIONS = [
+  {label:"أوافق بشدة",v:5},{label:"أوافق",v:4},{label:"محايد",v:3},
+  {label:"لا أوافق",v:2},{label:"لا أوافق بشدة",v:1}
+];
+
+/* =========================================================
+   4) النصائح والمقالات — عدّل هذه المصفوفة لإضافة نصيحة
+   ========================================================= */
+const TIPS = [
+  {topic:"قبل القرار",icon:"🧭",title:"ابدأ بما تحبّ أن تفعله كل يوم",
+   body:"قبل أن تنظر إلى اسم التخصص، تخيّل يومك بعد التخرّج: ما الذي ستعمله فعلاً؟ التخصص وسيلة، واليومي هو الغاية. اختر ما تحتمل تكراره لسنوات دون أن تملّ."},
+  {topic:"قبل القرار",icon:"🔍",title:"جرّب قبل أن تلتزم",
+   body:"اقرأ وصف التخصص، شاهد محتوى عن طلابه، وتحدّث مع شخص يعمل في المجال. تجربة قصيرة تعطيك صورة أوضح من عشرات الآراء المتضاربة."},
+  {topic:"ضغط الأهل",icon:"🤝",title:"اسمع نصيحة أهلك ثم قرّر أنت",
+   body:"نصيحة الأهل تنبع من حبّهم وخبرتهم، لكنها لا تعرف ما يحبّه قلبك. اشكرهم، واسألهم عن مخاوفهم، ثم قدّم لهم قرارك بأدلة واضحة بدل الجدال."},
+  {topic:"ضغط الأهل",icon:"🗣️",title:"حوار بدل خلاف",
+   body:"بدل قول «لا أريد هذا»، قل «أريد هذا لأنني أمتلك هذه المهارات». الحوار الهادئ يحوّل الضغط إلى دعم، ويجعل القرار مشتركاً في النهاية."},
+  {topic:"الاهتمامات والفرص",icon:"⚖️",title:"وازن بين الشغف والوظيفة",
+   body:"الشغف وحده لا يكفي، والوظيفة وحدها لا تصمد. ابحث عن نقطة التقاء: مجال تحبّه، وله مسار عمل واضح، ويمكنك فيه أن تتطوّر."},
+  {topic:"الاهتمامات والفرص",icon:"📈",title:"اسأل عن المستقبل لا عن الماضي",
+   body:"تخصص كان ممتازاً بالأمس قد يتغيّر غداً. اسأل: ما المهارات التي ستظل مطلوبة؟ وكيف يمكنني تعلّمها مبكراً؟"},
+  {topic:"التحصيل",icon:"📝",title:"لا تنتظر الدرجة لتعرف ميولك",
+   body:"الدرجة تقيس أداءك في مادة ما، لا هويتك المهنية. طالب متوسط في مادة قد يكون بارعاً فيها حين يطبّقها في مشروع عملي."},
+  {topic:"التحصيل",icon:"⏳",title:"الاختبار أداة لا حكم",
+   body:"نتائج اختبار الميول هي مؤشرات للتفكير، لا قوالب تُقيدك. استخدمها لتعرف اتجاهك، ثم تحقّق منه بالتجربة والقراءة."}
+];
+
+/* =========================================================
+   منطق التطبيق (لا حاجة للتعديل في الغالب)
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const specById = id => COLLEGES.find(c => c.id === id);
+const STORAGE_KEY = "mostaqbalak_result_v1";
+
+/* ---------- التنقل ---------- */
+function go(id){
+  $$(".page").forEach(p => p.classList.toggle("active", p.id === id));
+  $$("#navLinks button").forEach(b => b.classList.toggle("active", b.dataset.target === id));
+  $("#menuBtn").classList.remove("show"); $("#navLinks").classList.remove("show");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$$("#navLinks button").forEach(b => b.addEventListener("click", () => go(b.dataset.target)));
+$$("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
+$("#menuBtn").addEventListener("click", () => $("#navLinks").classList.toggle("show"));
+
+/* ---------- 1) عرض التخصصات ---------- */
+function renderSpecChips(){
+  const fields = ["الكل", ...new Set(COLLEGES.map(c => c.field))];
+  $("#specChips").innerHTML = fields.map((f,i) =>
+    `<button class="chip ${i===0?"active":""}" data-field="${f}">${f}</button>`).join("");
+  $$("#specChips .chip").forEach(ch => ch.addEventListener("click", () => {
+    $$("#specChips .chip").forEach(x => x.classList.remove("active"));
+    ch.classList.add("active"); renderSpecs();
+  }));
+}
+function renderSpecs(){
+  const q = $("#specSearch").value.trim();
+  const f = $("#specChips .chip.active").dataset.field;
+  const list = COLLEGES.filter(c =>
+    (f === "الكل" || c.field === f) &&
+    (c.name.includes(q) || c.college.includes(q) || c.desc.includes(q)));
+  $("#specGrid").innerHTML = list.length ? list.map(c => `
+    <article class="card">
+      <div class="card-top">
+        <div><h3>${c.name}</h3><div class="meta">${c.college}</div></div>
+        <span class="tag ${c.field==="فني"?"coral":c.field==="إداري"?"sand":""}">${c.field}</span>
+      </div>
+      <p class="desc">${c.desc}</p>
+      <div class="chips">${c.subjects.slice(0,3).map(s => `<span class="mini">${s}</span>`).join("")}</div>
+      <div class="card-foot">
+        <span class="meta">⏱ ${c.duration}</span>
+        <button class="btn small ghost" data-spec="${c.id}">التفاصيل ←</button>
+      </div>
+    </article>`).join("") : `<div class="empty">لا توجد نتائج مطابقة. جرّب كلمة أخرى أو مجالاً مختلفاً.</div>`;
+  $$("[data-spec]").forEach(b => b.addEventListener("click", () => openModal(b.dataset.spec)));
+  observeReveals();
+}
+$("#specSearch").addEventListener("input", renderSpecs);
+// فكرة إضافية: زر «فاجئني» يفتح تخصصاً عشوائياً
+$("#surpriseBtn").addEventListener("click", () => {
+  $("#specSearch").value = "";
+  $$("#specChips .chip").forEach(x => x.classList.toggle("active", x.dataset.field === "الكل"));
+  renderSpecs();
+  openModal(COLLEGES[Math.floor(Math.random()*COLLEGES.length)].id);
+  $("#modalContent").classList.add("pop");
+});
+
+/* ---------- 2) عرض مجالات العمل ---------- */
+function renderWork(){
+  $("#workGrid").innerHTML = WORK_FIELDS.map(w => `
+    <article class="card">
+      <div class="card-top">
+        <h3>${w.name}</h3>
+        <div class="field-icon" style="background:${w.color}">${w.icon}</div>
+      </div>
+      <div><h4 class="meta" style="margin-bottom:6px">أبرز الوظائف</h4><ul class="jobs">${w.jobs.map(j => `<li>${j}</li>`).join("")}</ul></div>
+      <div><h4 class="meta" style="margin:4px 0 6px">المهارات المطلوبة</h4><div class="chips">${w.skills.map(s => `<span class="mini">${s}</span>`).join("")}</div></div>
+      <div class="card-foot"><span class="salary">${w.salary}</span></div>
+      <div><h4 class="meta" style="margin-bottom:6px">تخصصات مناسبة</h4><div class="chips">${w.specs.map(id => {
+        const c = specById(id); return c ? `<span class="mini click" data-spec="${id}">${c.name}</span>` : "";
+      }).join("")}</div></div>
+    </article>`).join("");
+  $$("[data-spec]").forEach(b => b.addEventListener("click", () => openModal(b.dataset.spec)));
+  observeReveals();
+}
+
+/* ---------- نافذة التفاصيل ---------- */
+function openModal(id){
+  const c = specById(id); if(!c) return;
+  const related = WORK_FIELDS.filter(w => w.specs.includes(id));
+  $("#modalContent").innerHTML = `
+    <span class="tag">${c.field}</span>
+    <h2 style="margin-top:12px">${c.name}</h2>
+    <p class="meta">${c.college} · ⏱ ${c.duration}</p>
+    <p style="margin-top:14px;color:var(--muted)">${c.desc}</p>
+    <div class="detail-list">
+      <div><h4>المواد الأساسية</h4><div class="chips">${c.subjects.map(s => `<span class="mini">${s}</span>`).join("")}</div></div>
+      <div><h4>المهارات المطلوبة</h4><div class="chips">${c.skills.map(s => `<span class="mini">${s}</span>`).join("")}</div></div>
+      <div><h4>مجالات عمل مناسبة</h4><div class="chips">${related.length ? related.map(w => `<span class="mini">${w.name}</span>`).join("") : `<span class="mini">حسب مهاراتك</span>`}</div></div>
+    </div>`;
+  $("#modal").classList.add("open");
+}
+function closeModal(){ $("#modal").classList.remove("open"); $("#modalContent").classList.remove("pop"); }
+$("#closeModal").addEventListener("click", closeModal);
+$("#modal").addEventListener("click", e => { if(e.target === $("#modal")) closeModal(); });
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape") closeModal();
+  // اختصار: اضغط / للانتقال إلى البحث في التخصصات
+  if(e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
+    go("colleges"); $("#specSearch").focus(); e.preventDefault();
+  }
+});
+
+/* ---------- 3) الاختبار ---------- */
+let qIndex = 0, answers = [];
+
+function startTest(){
+  qIndex = 0; answers = new Array(QUESTIONS.length).fill(null);
+  $("#savedBanner").innerHTML = "";
+  renderQuestion();
+}
+function renderQuestion(){
+  const q = QUESTIONS[qIndex];
+  const pct = Math.round((qIndex / QUESTIONS.length) * 100);
+  $("#quizCard").innerHTML = `
+    <div class="progress-top"><span>السؤال ${qIndex+1} من ${QUESTIONS.length}</span><span>${pct}٪</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="q-text">${q.q}</div>
+    <div class="options">${OPTIONS.map((o,i) => `
+      <button class="opt" data-v="${o.v}"><span class="dot"></span>${o.label}</button>`).join("")}</div>`;
+  $$(".opt").forEach(b => b.addEventListener("click", () => {
+    answers[qIndex] = Number(b.dataset.v);
+    qIndex++;
+    if(qIndex < QUESTIONS.length) renderQuestion(); else finishTest();
+  }));
+}
+function computeScores(){
+  const raw = {}, max = {};
+  Object.keys(CATS).forEach(k => { raw[k]=0; max[k]=0; });
+  QUESTIONS.forEach((q,i) => { raw[q.c] += answers[i]; max[q.c] += 5; });
+  const scores = {};
+  Object.keys(CATS).forEach(k => scores[k] = max[k] ? Math.round(raw[k]/max[k]*100) : 0);
+  return scores;
+}
+function recommend(scores){
+  return COLLEGES.map(c => {
+    let s = 0;
+    Object.keys(CATS).forEach(k => s += (scores[k]/100) * c.cats[k]);
+    return {c, score:s};
+  }).sort((a,b) => b.score - a.score).slice(0,3);
+}
+function finishTest(){
+  const scores = computeScores();
+  const rec = recommend(scores);
+  const total = Math.round(Object.values(scores).reduce((a,b)=>a+b,0)/Object.keys(CATS).length);
+  const topCat = Object.keys(scores).sort((a,b)=>scores[b]-scores[a])[0];
+  $("#quizCard").innerHTML = `
+    <div class="result-head">
+      <div class="score-badge">${total}٪</div>
+      <div><h2>ملف ميولك المهني</h2><p class="meta">أقوى ميولك: ${CATS[topCat].label} · تم حفظ النتيجة محلياً على جهازك</p></div>
+    </div>
+    <div class="profile-bars">${Object.keys(CATS).map(k => `
+      <div class="pbar-row"><span>${CATS[k].label}</span>
+        <div class="pbar"><i style="width:${scores[k]}%;background:${CATS[k].color}"></i></div>
+        <span>${scores[k]}٪</span></div>`).join("")}</div>
+    <h3 style="margin-bottom:12px">أبرز ٣ تخصصات مقترحة لك</h3>
+    ${rec.map((r,i) => {
+      const strong = Object.keys(r.c.cats).filter(k => r.c.cats[k] >= 4 && scores[k] >= 50);
+      const reason = strong.length
+        ? `يميل ملفك إلى ${strong.map(k=>CATS[k].label).join(" و")}، وهذا التخصص يعتمد مباشرة على ${r.c.subjects.slice(0,2).join(" و")}، وهي نقاط قوة ظاهرة في إجاباتك.`
+        : `يجمع هذا التخصص بين ما ظهر في إجاباتك من ميول، ويمنحك مساراً عملياً واضحاً للنمو.`;
+      return `<div class="rec"><span class="rank">${i+1}</span><h3>${r.c.name}</h3>
+        <div class="meta">${r.c.college} · ${r.c.duration}</div><p>${reason}</p></div>`;
+    }).join("")}
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+      <button class="btn" id="retake">إعادة الاختبار</button>
+      <button class="btn ghost" id="goSpecs">تصفّح التخصصات</button>
+    </div>`;
+  $$(".rec").forEach((el,i) => { el.classList.add("pop"); el.style.animationDelay = (i*.12) + "s"; });
+  $("#retake").addEventListener("click", startTest);
+  $("#goSpecs").addEventListener("click", () => go("colleges"));
+  observeReveals();
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({scores, answers, savedAt:new Date().toISOString()})); }catch(e){}
+}
+function showSaved(){
+  let data = null;
+  try{ data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); }catch(e){}
+  startTest();
+  if(data && data.scores){
+    const d = new Date(data.savedAt);
+    $("#savedBanner").innerHTML = `
+      <div class="saved-banner"><span>✅ لديك نتيجة محفوظة من ${d.toLocaleDateString("ar")} — يمكنك مراجعتها أو إعادة الاختبار.</span>
+      <div style="display:flex;gap:8px"><button class="btn small" id="viewSaved">عرض النتيجة</button>
+      <button class="btn small ghost" id="clearSaved">حذف</button></div></div>`;
+    $("#viewSaved").addEventListener("click", () => {
+      if(Array.isArray(data.answers) && data.answers.length === QUESTIONS.length) answers = data.answers.slice();
+      finishTest();
+    });
+    $("#clearSaved").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY); $("#savedBanner").innerHTML = ""; startTest();
+    });
+  }
+}
+
+/* ---------- 5) النصائح ---------- */
+let tipIndex = 0;
+function renderDaily(animate){
+  const t = TIPS[tipIndex], box = $(".tip-feature");
+  const apply = () => {
+    $("#dailyTitle").textContent = t.title;
+    $("#dailyBody").textContent = t.body;
+    box.classList.remove("swapping");
+  };
+  if(animate){ box.classList.add("swapping"); setTimeout(apply, 200); } else apply();
+}
+function initDaily(){
+  const day = Math.floor(Date.now()/86400000);
+  tipIndex = day % TIPS.length; renderDaily(false);
+  $("#nextTip").addEventListener("click", () => { tipIndex = (tipIndex+1)%TIPS.length; renderDaily(true); });
+  $("#prevTip").addEventListener("click", () => { tipIndex = (tipIndex-1+TIPS.length)%TIPS.length; renderDaily(true); });
+}
+function renderTipChips(){
+  const topics = ["الكل", ...new Set(TIPS.map(t => t.topic))];
+  $("#tipChips").innerHTML = topics.map((t,i) => `<button class="chip ${i===0?"active":""}" data-topic="${t}">${t}</button>`).join("");
+  $$("#tipChips .chip").forEach(ch => ch.addEventListener("click", () => {
+    $$("#tipChips .chip").forEach(x => x.classList.remove("active")); ch.classList.add("active"); renderTips();
+  }));
+}
+function renderTips(){
+  const t = $("#tipChips .chip.active").dataset.topic;
+  const list = TIPS.filter(x => t === "الكل" || x.topic === t);
+  $("#tipsGrid").innerHTML = list.map(x => `
+    <article class="article"><span class="tag sand">${x.topic}</span>
+      <div style="font-size:1.6rem;margin-top:10px">${x.icon}</div>
+      <h3>${x.title}</h3><p>${x.body}</p></article>`).join("");
+  observeReveals();
+}
+
+/* ---------- إضافات: المظهر الأسود/الأبيض، الأرقام المتحركة، الظهور التدريجي ---------- */
+function setTheme(t){
+  document.documentElement.dataset.theme = t;
+  $("#themeBtn").title = t === "mono"
+    ? "المظهر: أسود وأبيض — اضغط للعودة إلى الفاتح"
+    : "المظهر: فاتح — اضغط للتبديل إلى الأسود والأبيض";
+  try{ localStorage.setItem("mostaqbalak_theme", t); }catch(e){}
+}
+// أنيميشن التحول: شروق ناعم من تحت لفوق
+let switching = false;
+$("#themeBtn").addEventListener("click", () => {
+  if(switching) return;
+  switching = true;
+  const el = $("#themeSunrise");
+  const next = document.documentElement.dataset.theme === "mono" ? "warm" : "mono";
+  const dur = matchMedia("(prefers-reduced-motion: reduce)").matches ? 600 : 1000;
+  // قيمة inline مهمة لضمان مدة الأنيميشن حتى لو كان تقليل الحركة مفعّلاً
+  el.style.setProperty("animation-duration", dur + "ms", "important");
+  el.classList.remove("run"); void el.offsetWidth;
+  el.classList.add("run");
+  // تبديل اللون عند اكتمال تغطية الشاشة
+  setTimeout(() => setTheme(next), dur * .5);
+  setTimeout(() => {
+    el.classList.remove("run");
+    el.style.removeProperty("animation-duration");
+    switching = false;
+  }, dur + 50);
+});
+setTheme(document.documentElement.dataset.theme || "warm");
+
+function animateCounters(){
+  $$(".counter").forEach(el => {
+    const target = Number(el.dataset.count) || 0, dur = 1100, start = performance.now();
+    const tick = now => {
+      const p = Math.min((now - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if(p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+let revealObserver = null;
+function observeReveals(){
+  const items = $$(".section-head,.feature,.card,.article,.tip-feature,.quiz-card,.rec,.float-card");
+  if(!("IntersectionObserver" in window)){ items.forEach(el => el.classList.add("in")); return; }
+  if(!revealObserver){
+    revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if(en.isIntersecting){ en.target.classList.add("in"); revealObserver.unobserve(en.target); }
+      });
+    }, {threshold:.08, rootMargin:"0px 0px -30px 0px"});
+  }
+  items.forEach(el => {
+    // البطاقات العائمة لها أنيميشن خاص، فلا نضيف إليها صنف reveal
+    if(!el.classList.contains("float-card") && !el.classList.contains("reveal")) el.classList.add("reveal");
+    revealObserver.observe(el);
+  });
+}
+function onScroll(){
+  const h = document.documentElement;
+  const p = h.scrollHeight > h.clientHeight ? (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 : 0;
+  $("#scrollProgress").style.width = p + "%";
+  $("#toTop").classList.toggle("show", h.scrollTop > 420);
+}
+window.addEventListener("scroll", onScroll, {passive:true});
+$("#toTop").addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+
+/* ---------- تشغيل ---------- */
+/* حلقة ألوان البوصلة وشعار مستقبلك تلف عند اقتراب الماوس */
+(function proximityRings(){
+  if(!matchMedia("(hover:hover)").matches) return;
+  const items = [document.querySelector(".brand"), document.querySelector(".compass")].filter(Boolean);
+  window.addEventListener("mousemove", e => {
+    items.forEach(el => {
+      const b = el.getBoundingClientRect();
+      const dx = e.clientX - (b.left + b.width/2), dy = e.clientY - (b.top + b.height/2);
+      el.classList.toggle("near", Math.hypot(dx, dy) < 155);
+    });
+  }, {passive:true});
+})();
+
+const counters = $$(".counter");
+if(counters[0]) counters[0].dataset.count = COLLEGES.length;
+if(counters[1]) counters[1].dataset.count = WORK_FIELDS.length;
+if(counters[2]) counters[2].dataset.count = QUESTIONS.length;
+$("#year").textContent = new Date().getFullYear();
+renderSpecChips(); renderSpecs(); renderWork(); renderTipChips(); renderTips(); initDaily(); showSaved();
+observeReveals(); animateCounters(); onScroll();
+</script>
+</body>
+</html>
